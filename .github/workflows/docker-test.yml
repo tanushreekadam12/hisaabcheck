@@ -1,0 +1,22 @@
+name: Docker test
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and start the app
+        run: docker compose up --build -d
+
+      - name: Check that the app responds
+        run: curl --fail --retry 30 --retry-delay 2 --retry-all-errors http://localhost:8501/_stcore/health
+
+      - name: Show app logs
+        if: always()
+        run: docker compose logs
