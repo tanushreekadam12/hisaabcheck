@@ -53,3 +53,33 @@ def get_today_entries():
             (today + "%",),
         ).fetchall()
     return [dict(row) for row in rows]
+
+
+def init_cash_table():
+    with closing(connect()) as conn, conn:
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS daily_cash (
+                day TEXT PRIMARY KEY,
+                opening_cash INTEGER NOT NULL CHECK (opening_cash >= 0)
+            )
+            """
+        )
+
+
+def set_opening_cash(amount):
+    today = datetime.now(IST).date().isoformat()
+    with closing(connect()) as conn, conn:
+        conn.execute(
+            "INSERT OR REPLACE INTO daily_cash (day, opening_cash) VALUES (?, ?)",
+            (today, amount),
+        )
+
+
+def get_opening_cash():
+    today = datetime.now(IST).date().isoformat()
+    with closing(connect()) as conn:
+        row = conn.execute(
+            "SELECT opening_cash FROM daily_cash WHERE day = ?", (today,)
+        ).fetchone()
+    return None if row is None else row["opening_cash"]
