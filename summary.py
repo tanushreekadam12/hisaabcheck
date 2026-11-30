@@ -20,23 +20,15 @@ def show_summary(entries):
         return
     s = payment_summary(entries)
     st.subheader("Aaj ka total")
-    st.dataframe(
-        [
-            {
-                "Type": "Sales",
-                "Cash (₹)": s["cash_sales"],
-                "UPI (₹)": s["upi_sales"],
-                "Total (₹)": s["cash_sales"] + s["upi_sales"],
-            },
-            {
-                "Type": "Expenses",
-                "Cash (₹)": s["cash_expenses"],
-                "UPI (₹)": s["upi_expenses"],
-                "Total (₹)": s["cash_expenses"] + s["upi_expenses"],
-            },
-        ],
-        hide_index=True,
-    )
+    for name, cash, upi in (
+        ("Sales", s["cash_sales"], s["upi_sales"]),
+        ("Expenses", s["cash_expenses"], s["upi_expenses"]),
+    ):
+        st.markdown(f"**{name}**")
+        col_cash, col_upi, col_total = st.columns(3)
+        col_cash.metric("Cash", f"₹{cash}", border=True)
+        col_upi.metric("UPI", f"₹{upi}", border=True)
+        col_total.metric("Total", f"₹{cash + upi}", border=True)
     st.caption(
         "Sirf Cash galle ke hisaab mein ginta hai. UPI ka paisa bank mein jata "
         "hai, isliye cash check mein nahi judta."

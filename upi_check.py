@@ -10,8 +10,12 @@ def compare_upi(recorded_sales, reported_total):
 
 
 def show_upi_check(entries):
-    st.subheader("UPI check")
+    # The key keeps the section open after the app reruns.
+    with st.expander("UPI check (optional)", key="upi_open", on_change="rerun"):
+        _show_upi_body(entries)
 
+
+def _show_upi_body(entries):
     with st.form("upi_check_form"):
         reported = st.number_input(
             "UPI app ya soundbox ke hisaab se aaj kitna aaya? (₹)",
