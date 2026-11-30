@@ -8,16 +8,18 @@ Built for the Scaler x Wispr Flow hackathon, "India Runs on Voice" (theme: Livel
 
 ## What it does
 
-1. Enter your opening cash for the day.
-2. Say or type an entry, for example "2500 ka maal bika cash" or "I spent 150 on food by UPI".
-3. Check the draft HisaabCheck builds (type, amount, payment, category) and save it.
-4. Count the cash in your box and enter the total.
+The app has three tabs: **Entry**, **Hisaab** and **Galla check**.
+
+1. In the **Entry** tab, type your opening cash and click **Save opening cash**.
+2. Say or type an entry in the "Apna hisaab boliye" box, for example "2500 ka maal bika cash" or "I spent 150 on food by UPI", then click **Draft banao**.
+3. Check the draft (type, amount, payment, category). Change anything that is wrong, then click **Confirm aur save**.
+4. In the **Galla check** tab, enter the cash you counted in your box and click **Check cash**.
 5. HisaabCheck compares your count with the expected cash.
 6. If you are short, the Mismatch Helper asks a few questions and suggests what to check.
 
 **Expected cash = opening cash + cash sales - cash expenses.** UPI entries never change expected cash.
 
-The app has three tabs: **Entry**, **Hisaab** and **Galla check**. Each saved entry has an X button to delete it, with a confirmation.
+Each saved entry can be deleted with its X button, after a confirmation.
 
 ## Run it
 
@@ -49,15 +51,18 @@ Setup:
 3. Turn Auto-detect off, then select **Hinglish** and **English**.
 4. In HisaabCheck, click inside the "Apna hisaab boliye" box, dictate with your Wispr shortcut, and click **Draft banao**.
 
-Amounts can be dictated naturally, such as "two thousand five hundred". In our test, Wispr wrote amounts as digits.
+Amounts can be dictated naturally, such as "two thousand five hundred". In our test, Wispr wrote amounts as digits, and the app read them correctly.
 
 ## Try it: demo steps
 
-1. Start with no entries and set opening cash to 500.
-2. Add: 2500 Sale (Cash), 300 transport Expense (Cash), and 200 Sale (Cash). In this story, the 200 sale was really paid by UPI.
-3. Expected cash is 2900. Count 2700 in the Galla check tab. You are 200 short.
-4. The Mismatch Helper asks whether the 200 sale was UPI. Say or type "haan" and click **Jawab do**.
-5. Check the preview of the change, then click **Confirm**. The result now matches.
+1. Start with no entries. In the **Entry** tab, enter 500 as opening cash and click **Save opening cash**.
+2. Add three entries. For each one, enter it in "Apna hisaab boliye", click **Draft banao**, check the draft and click **Confirm aur save**:
+   - 2500 Sale, Cash
+   - 300 transport Expense, Cash
+   - 200 Sale, Cash (in this story, the 200 sale was really paid by UPI)
+3. Expected cash is 2900. Open the **Galla check** tab, enter 2700 and click **Check cash**. You are 200 short.
+4. The Mismatch Helper asks whether the 200 sale was UPI. Say or type "haan" in the answer box and click **Jawab do** (or click the **Haan** button).
+5. Read the preview of the change, then click **Confirm: badlav karo**. The cash now matches.
 
 ## How it works
 
