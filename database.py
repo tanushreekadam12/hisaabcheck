@@ -83,3 +83,20 @@ def get_opening_cash():
             "SELECT opening_cash FROM daily_cash WHERE day = ?", (today,)
         ).fetchone()
     return None if row is None else row["opening_cash"]
+
+
+def update_entry_payment(entry_id, payment_mode):
+    """Change one entry's payment mode. Returns True if an entry was changed."""
+    with closing(connect()) as conn, conn:
+        cursor = conn.execute(
+            "UPDATE entries SET payment_mode = ? WHERE id = ?",
+            (payment_mode, entry_id),
+        )
+    return cursor.rowcount == 1
+
+
+def delete_entry(entry_id):
+    """Delete one entry. Returns True if an entry was deleted."""
+    with closing(connect()) as conn, conn:
+        cursor = conn.execute("DELETE FROM entries WHERE id = ?", (entry_id,))
+    return cursor.rowcount == 1
